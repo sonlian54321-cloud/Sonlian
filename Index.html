@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sonlian</title>
+<meta name="description" content="Sonlian's personal corner of the web – explore blogs, apps, games, and affiliate links for the latest in tech and creativity.">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
 <style>
 /* Basic Reset */
 * { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
 body { font-family: Arial, sans-serif; background:#f4f4f4; color:#333; line-height:1.6; }
 a { color:#007bff; text-decoration:none; }
 a:hover { text-decoration:underline; }
@@ -16,19 +19,50 @@ header { background: linear-gradient(90deg,#ff416c,#ff4b2b); color:#fff; padding
 header h1 { font-size:2rem; }
 
 /* Navigation */
-nav { background:#333; }
+nav { background:#333; position:relative; }
 nav ul { display:flex; list-style:none; justify-content:center; flex-wrap:wrap; }
 nav ul li { margin:0 15px; }
 nav ul li a { color:#fff; padding:10px; display:block; }
+
+/* Hamburger menu button */
+.menu-toggle {
+  display:none;
+  position:absolute;
+  right:20px;
+  top:10px;
+  background:none;
+  border:none;
+  font-size:1.8rem;
+  color:white;
+  cursor:pointer;
+}
 
 /* Hero Section */
 .hero { text-align:center; padding:50px 20px; background:#ffe5e0; border-radius:10px; }
 
 /* Animated Text */
-.animated-text-container { text-align:center; margin:20px 0; font-size:1.5rem; color:#ff416c; font-weight:bold; overflow:hidden; white-space:nowrap; border-right:.15em solid #ff4b2b; width:fit-content; margin-left:auto; margin-right:auto; }
+.animated-text-container {
+  text-align:center; 
+  margin:20px 0; 
+  font-size:1.5rem; 
+  color:#ff416c; 
+  font-weight:bold; 
+  overflow:hidden; 
+  white-space:nowrap; 
+  border-right:.15em solid #ff4b2b; 
+  width:fit-content; 
+  margin-left:auto; 
+  margin-right:auto;
+}
 @keyframes typing { from { width:0 } to { width:100% } }
 @keyframes blink { 50% { border-color: transparent } }
-.animated-text { display:inline-block; animation: typing 4s steps(50,end), blink .75s step-end infinite; white-space:nowrap; overflow:hidden; border-right:.15em solid #ff4b2b; }
+.animated-text { 
+  display:inline-block; 
+  animation: typing 4s steps(50,end), blink .75s step-end infinite; 
+  white-space:nowrap; 
+  overflow:hidden; 
+  border-right:.15em solid #ff4b2b; 
+}
 
 /* Container */
 .container { max-width:1000px; margin:30px auto; padding:0 20px; }
@@ -39,14 +73,50 @@ nav ul li a { color:#fff; padding:10px; display:block; }
 .blog-post p { margin-bottom:10px; }
 
 /* Buttons */
-.affiliate-btn { display:inline-block; padding:10px 20px; background:#ff4b2b; color:#fff; border-radius:5px; text-decoration:none; margin:5px 5px 5px 0; }
-.affiliate-btn:hover { background:#ff416c; }
+.affiliate-btn { 
+  display:inline-block; 
+  padding:10px 20px; 
+  background:#ff4b2b; 
+  color:#fff; 
+  border-radius:5px; 
+  text-decoration:none; 
+  margin:5px 5px 5px 0; 
+  transition: background 0.3s, transform 0.2s;
+}
+.affiliate-btn:hover { 
+  background:#ff416c; 
+  transform: scale(1.05); 
+}
 
 /* Contact buttons */
 .contact-buttons a { margin:5px; display:inline-block; }
 
 /* Footer */
-footer { background:#333; color:#fff; text-align:center; padding:15px 0; margin-top:30px; }
+footer { background:#333; color:#fff; text-align:center; padding:15px 0; margin-top:30px; border-top:2px solid #ff4b2b; }
+
+/* Responsive Design */
+@media (max-width:768px) {
+  nav ul {
+    display:none;
+    flex-direction:column;
+    background:#333;
+    position:absolute;
+    top:50px;
+    right:0;
+    width:100%;
+    text-align:center;
+  }
+
+  nav ul li { margin:10px 0; }
+
+  .menu-toggle {
+    display:block;
+  }
+
+  nav.active ul {
+    display:flex;
+  }
+}
 </style>
 </head>
 <body>
@@ -55,11 +125,12 @@ footer { background:#333; color:#fff; text-align:center; padding:15px 0; margin-
     <h1>🎵 Sonlian</h1>
 </header>
 
-<nav>
+<nav id="navbar">
+    <button class="menu-toggle" id="menu-toggle">☰</button>
     <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#blog">Blog</a></li>
-        <li><a href="#affiliate">Products</a></li>
+        <li><a href="#games">Games</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
 </nav>
@@ -98,15 +169,15 @@ footer { background:#333; color:#fff; text-align:center; padding:15px 0; margin-
         <h2>Top Mobile Games</h2>
         <p>Check out these popular mobile games. Click below to download and enjoy!</p>
 
-        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">PUBG Mobile</a>
-        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">Call of Duty Mobile</a>
-        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">Clash of Clans</a>
-        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">Free Fire</a>
+        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">🎮 PUBG Mobile</a>
+        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">🔥 Free Fire</a>
+        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">⚔️ Clash of Clans</a>
+        <a class="affiliate-btn" href="YOUR_AFFILIATE_LINK_HERE" target="_blank">💥 Call of Duty Mobile</a>
     </section>
 
     <!-- Contact Section -->
     <section id="contact">
-        <h2>Contact Us</h2>
+        <h2>Contact Me</h2>
         <p>Email: <a href="mailto:Sonlian54321@gmail.com">Sonlian54321@gmail.com</a></p>
         <div class="contact-buttons">
             <a class="affiliate-btn" href="https://facebook.com/YOUR_PROFILE" target="_blank">Facebook</a>
@@ -120,6 +191,15 @@ footer { background:#333; color:#fff; text-align:center; padding:15px 0; margin-
     &copy; 2025 Sonlian. All rights reserved.
 </footer>
 
+<script>
+// Mobile menu toggle
+const menuToggle = document.getElementById('menu-toggle');
+const navbar = document.getElementById('navbar');
+
+menuToggle.addEventListener('click', () => {
+  navbar.classList.toggle('active');
+});
+</script>
+
 </body>
 </html>
-
